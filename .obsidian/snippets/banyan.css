@@ -1,0 +1,32 @@
+/* Banyan: a calm, slowly growing look. Home uses cssclasses: banyan. The tree and whisper come from 0 Control/Banyan/views. */
+.banyan.markdown-preview-view, .banyan.markdown-source-view .cm-scroller {
+  background-image: linear-gradient(to bottom, rgba(46,125,96,.05), transparent 360px);
+}
+.banyan .inline-title, .banyan h1 { text-align: center; letter-spacing: .02em; }
+
+.banyan-tree { --banyan-leaf: 46,125,96; --banyan-new: 118,170,104; --banyan-bark: 118,94,72; margin: 0 0 18px; text-align: center; }
+.banyan-tree[data-season="monsoon"] { --banyan-leaf: 30,118,78; --banyan-new: 96,168,96; }
+.banyan-tree[data-season="autumn"]  { --banyan-leaf: 84,118,70; --banyan-new: 160,160,90; }
+.banyan-tree[data-season="winter"]  { --banyan-leaf: 70,116,96; --banyan-new: 130,160,130; }
+.banyan-tree[data-season="spring"]  { --banyan-leaf: 56,134,84; --banyan-new: 140,186,100; }
+.banyan-tree svg { display: block; width: 100%; max-width: 760px; height: auto; margin: 0 auto; overflow: visible; }
+.banyan-tree.small svg { max-width: 360px; }
+.banyan-tree .leaf { fill: rgb(var(--banyan-leaf)); }
+.banyan-tree .leaf.new { fill: rgb(var(--banyan-new)); }
+.banyan-tree .bark { fill: rgba(var(--banyan-bark), .55); }
+.banyan-tree .branch { fill: none; stroke: rgba(var(--banyan-bark), .5); stroke-width: 3; stroke-linecap: round; }
+.banyan-tree .aerial { fill: none; stroke: rgba(var(--banyan-bark), .38); stroke-linecap: round; }
+.banyan-tree .aerial.pillar { stroke: rgba(var(--banyan-bark), .55); }
+.banyan-tree .ground { stroke: var(--background-modifier-border); stroke-width: 1; }
+.banyan-tree .shade { fill: rgba(var(--banyan-leaf), .08); }
+.banyan-tree .canopy { transform-box: fill-box; transform-origin: 50% 100%; animation: banyan-sway 16s ease-in-out infinite; }
+@keyframes banyan-sway { 0%, 100% { transform: rotate(-.35deg); } 50% { transform: rotate(.35deg); } }
+@media (prefers-reduced-motion: reduce) { .banyan-tree .canopy { animation: none; } }
+.banyan-tree .caption { margin-top: 2px; font-size: .78em; letter-spacing: .05em; color: var(--text-faint); }
+.banyan-tree .line, .banyan-whisper { font-family: "Iowan Old Style", "Source Serif 4", Georgia, serif; font-style: italic; color: var(--text-muted); }
+.banyan-tree .line { margin-top: 6px; font-size: 1.02em; }
+.banyan-whisper { font-size: .9em; color: var(--text-faint); margin: -2px 0 8px; }
+.banyan-whisper p { margin: 0; }
+
+/* A callout any note or job can use: > [!banyan] Title */
+.callout[data-callout="banyan"] { --callout-color: 46, 125, 96; --callout-icon: lucide-trees; background: rgba(46,125,96,.06); border-radius: 10px; }

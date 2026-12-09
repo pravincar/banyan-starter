@@ -1,0 +1,13 @@
+/* Chartroom-style calm look: serif headings, soft tinted cards. Applied to notes with cssclasses: chartroom, and to headings everywhere. */
+body { --font-text-theme: "Inter", system-ui, sans-serif; --h1-font: "Source Serif 4", "Iowan Old Style", Georgia, serif; --h2-font: var(--h1-font); }
+.markdown-rendered h1, .markdown-rendered h2, .inline-title { font-family: "Iowan Old Style", "Source Serif 4", Georgia, serif; font-weight: 500; letter-spacing: -0.01em; }
+.chartroom .callout { border-radius: 10px; border: 1px solid var(--background-modifier-border); box-shadow: none; padding: 10px 14px; }
+.chartroom .callout[data-callout="next"] { --callout-color: 46, 125, 96; background: rgba(46,125,96,.07); }
+.chartroom .callout[data-callout="meet"] { --callout-color: 52, 104, 160; background: rgba(52,104,160,.07); }
+.chartroom .callout[data-callout="warn"] { --callout-color: 178, 88, 60; background: rgba(178,88,60,.07); }
+.chartroom .callout[data-callout="week"] { --callout-color: 120, 100, 60; background: rgba(160,130,60,.08); }
+.chartroom .callout[data-callout="cal"]  { --callout-color: 90, 90, 140; background: rgba(90,90,140,.07); }
+.chartroom .callout[data-callout="look"] { --callout-color: 140, 90, 120; background: rgba(140,90,120,.07); }
+.chartroom .callout[data-callout="tok"]  { --callout-color: 110, 110, 110; background: rgba(110,110,110,.06); }
+.chartroom .callout-title { font-family: "Iowan Old Style", Georgia, serif; font-size: 1.05em; }
+.chartroom .callout[data-callout="inbox"] { --callout-color: 60, 120, 140; background: rgba(60,120,140,.07); }

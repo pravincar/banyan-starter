@@ -1,0 +1,26 @@
+name: A job failed or did the wrong thing
+description: Report a job that failed, or produced the wrong result
+labels: [bug]
+body:
+  - type: input
+    id: job
+    attributes:
+      label: Which job?
+      placeholder: meeting-triage
+    validations:
+      required: true
+  - type: textarea
+    id: row
+    attributes:
+      label: The job-runs.md row(s)
+      description: Paste the rows from 0 Control/reports/job-runs.md. Remove names and client details first.
+      render: markdown
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected, and what happened
+  - type: input
+    id: agent
+    attributes:
+      label: Agent and version
+      placeholder: Claude desktop scheduled task / Claude Code / Codex

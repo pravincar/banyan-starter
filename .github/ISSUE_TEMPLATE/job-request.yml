@@ -1,0 +1,25 @@
+name: Job request
+description: Ask for a new job or feature (e.g. "pull my calendars into today's note")
+labels: [job-request]
+body:
+  - type: textarea
+    id: outcome
+    attributes:
+      label: What do you want to see, and where?
+      description: Describe the result, e.g. "a Schedule section in today's daily note with my meetings from two calendars".
+    validations:
+      required: true
+  - type: textarea
+    id: inputs
+    attributes:
+      label: Where does the information come from?
+      description: Tools and accounts (Google Calendar, Outlook, Granola, Slack, a folder...), and which agent you run (Claude desktop, Claude Code, Codex).
+  - type: textarea
+    id: limits
+    attributes:
+      label: What may it touch, and what must it never do?
+  - type: dropdown
+    id: when
+    attributes:
+      label: When should it run?
+      options: [In the daily chain, Nightly, Weekly, On request]

@@ -1,0 +1,193 @@
+filters:
+  and:
+    - file.inFolder("3 Tasks")
+    - type == "task"
+formulas:
+  when: if(due, due, scheduled)
+properties:
+  file.name:
+    displayName: Task
+  status:
+    displayName: Status
+  disposition:
+    displayName: Disposition / notes
+  review:
+    displayName: Review
+  due:
+    displayName: Due
+  scheduled:
+    displayName: Scheduled
+  projects:
+    displayName: Project
+  waiting_on:
+    displayName: Waiting on
+  score:
+    displayName: Score
+  importance:
+    displayName: Imp
+  source:
+    displayName: From
+  close_candidate:
+    displayName: Done per evidence
+  maintenance:
+    displayName: Maintenance
+views:
+  - type: table
+    name: Candidates to close
+    filters:
+      and:
+        - maintenance != true
+        - close_candidate
+        - status == "open" || status == "in-progress" || status == "waiting"
+    order:
+      - file.name
+      - status
+      - close_candidate
+      - disposition
+      - waiting_on
+      - projects
+    sort:
+      - property: close_candidate
+        direction: DESC
+    columnSize:
+      file.name: 466
+  - type: table
+    name: Today
+    filters:
+      and:
+        - maintenance != true
+        - review != true
+        - status == "open" || status == "in-progress"
+        - (due && due <= today()) || (scheduled && scheduled <= today())
+    groupBy:
+      property: projects
+      direction: ASC
+    order:
+      - file.name
+      - status
+      - disposition
+      - due
+      - scheduled
+      - projects
+      - importance
+      - score
+    sort:
+      - property: score
+        direction: DESC
+      - property: status
+        direction: DESC
+    columnSize:
+      file.name: 498
+  - type: table
+    name: Coming up
+    filters:
+      and:
+        - maintenance != true
+        - review != true
+        - status == "open" || status == "in-progress"
+        - (due && due > today() && due <= today() + "7d") || (scheduled && scheduled > today() && scheduled <= today() + "7d")
+    order:
+      - file.name
+      - status
+      - disposition
+      - due
+      - scheduled
+      - projects
+      - importance
+    sort:
+      - property: formula.when
+        direction: ASC
+  - type: table
+    name: Waiting on others
+    filters:
+      and:
+        - maintenance != true
+        - review != true
+        - status == "waiting"
+    order:
+      - file.name
+      - status
+      - waiting_on
+      - disposition
+      - due
+      - projects
+  - type: table
+    name: To review
+    filters:
+      and:
+        - maintenance != true
+        - review == true
+        - status == "open" || status == "waiting" || status == "in-progress"
+    order:
+      - file.name
+      - status
+      - review
+      - disposition
+      - waiting_on
+      - projects
+      - due
+      - source
+    sort:
+      - property: dateCreated
+        direction: DESC
+  - type: table
+    name: Maintenance
+    filters:
+      and:
+        - maintenance == true
+        - status == "open" || status == "in-progress" || status == "waiting"
+    order:
+      - file.name
+      - status
+      - disposition
+      - due
+      - scheduled
+      - review
+    sort:
+      - property: score
+        direction: DESC
+    columnSize:
+      file.name: 498
+  - type: table
+    name: All open
+    filters:
+      and:
+        - maintenance != true
+        - status != "done" && status != "dropped" && status != "stale"
+    order:
+      - file.name
+      - status
+      - review
+      - disposition
+      - due
+      - scheduled
+      - projects
+      - score
+    sort:
+      - property: score
+        direction: DESC
+  - type: table
+    name: Stale (cleanup)
+    filters:
+      and:
+        - status == "stale"
+    order:
+      - file.name
+      - status
+      - disposition
+      - waiting_on
+      - projects
+      - source
+    sort:
+      - property: dateCreated
+        direction: DESC
+  - type: table
+    name: Done this week
+    filters:
+      and:
+        - status == "done"
+        - file.mtime > now() - "7d"
+    order:
+      - file.name
+      - disposition
+      - projects

@@ -1,0 +1,15 @@
+# secrets
+.env*
+# OS and editor
+.DS_Store
+.~lock*
+~$*
+__pycache__/
+.obsidian/workspace*.json
+.obsidian/plugins/*/main.js
+.obsidian/plugins/*/manifest.json
+.obsidian/plugins/*/styles.css
+# private: never in git (keep in step with private_folders in 0 Control/Config.md)
+7 Personal/Health/
+7 Personal/Finance/
+7 Personal/Private/
