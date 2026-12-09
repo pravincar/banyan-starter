@@ -9,7 +9,9 @@ Banyan is an Obsidian vault of plain Markdown files, plus a set of AI jobs that 
 - ⏱️ logs what you did with Claude (and Codex/ChatGPT) per client, which becomes your **weekly timesheet**
 - 🔧 every night, proposes fixes to its own job specs; you tick the ones you want
 
-It was built by an independent consultant for their own work and shared as a starter (see [Credits](#credits)). The vault you are looking at is filled with **made-up example data** (a consultant called Sam, two fictional clients) so you can see every piece working before you add your own.
+It was built by a consultant for their own work and shared as a starter (see [Credits](#credits)). The vault you are looking at is filled with **made-up example data** (a consultant called Sam, two fictional clients) so you can see every piece working before you add your own.
+
+**Why "Banyan"?** The name is a tribute to the great banyan trees on the IIT Madras campus in Chennai. A banyan never stops growing: it drops aerial roots from its branches, and the ones that reach the ground thicken into new trunks, until one tree shelters a whole grove. This vault is meant to grow the same way, a little at a time, each improvement becoming something the next one can stand on.
 
 > **The fastest way in:** open this folder in Claude Code (or Codex, or any agent that can read files) and say:
 > *"Read AGENTS.md and README.md, then interview me about my clients, my meeting tools and my day, and adapt this vault to me."*
